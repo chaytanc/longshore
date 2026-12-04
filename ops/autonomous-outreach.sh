@@ -50,6 +50,7 @@ rc=1
 for attempt in 1 2 3; do
   echo "--- compose attempt $attempt at $(stamp) ---" >> "$LOG"
   OUT=$(claude -p "$(cat "$REPO/ops/outreach-prompt.md")" \
+    --model "${LONGSHORE_MODEL:-claude-sonnet-5}" \
     --allowedTools "Read Write Edit Grep Glob" --permission-mode acceptEdits 2>&1)
   rc=$?
   printf '%s\n' "$OUT" >> "$LOG"

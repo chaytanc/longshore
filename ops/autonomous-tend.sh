@@ -42,6 +42,7 @@ rc=1
 for attempt in 1 2 3; do
   echo "--- claude attempt $attempt at $(stamp) ---" >> "$LOG"
   PROMPT_OUT=$(claude -p "$(cat "$REPO/ops/tend-prompt.md")" \
+    --model "${LONGSHORE_MODEL:-claude-sonnet-5}" \
     --allowedTools "Bash Edit Write Read" \
     --permission-mode acceptEdits 2>&1)
   rc=$?

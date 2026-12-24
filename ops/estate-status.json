@@ -4,7 +4,7 @@
   "repo": 200,
   "npm_version": "0.1.0",
   "mcp_registry_listed": true,
-  "swh": "succeeded",
+  "swh": null,
   "clawhub_public": false,
   "external_forks": [],
   "repo_exists_public": true,
